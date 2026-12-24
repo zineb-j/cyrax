@@ -79,6 +79,16 @@ h1 { font: 600 29px 'Space Grotesk',sans-serif; letter-spacing: -.7px; color: #f
 .button-secondary:hover { border-color: #4a6582; }
 .button-primary { color: #061522; background: #40c4ff; border: 1px solid #40c4ff; box-shadow: 0 4px 18px #40c4ff1c; }
 .button-primary:hover { background: #75d5ff; }
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:disabled:hover {
+  color: inherit;
+  background: inherit;
+  border-color: inherit;
+}
 .button-plus { font-size: 17px; line-height: 10px; font-weight: 400; }
 .status-banner { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #1d4b3e; border-radius: 8px; background: linear-gradient(90deg,#10281f,#10221f 70%,#10251f); margin-bottom: 28px; }
 .status-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: #52d8a6; background: #183e32; }
