@@ -55,15 +55,38 @@ const moduleNavigation: NavItem[] = [
 
 function App() {
   const [activeItem, setActiveItem] = useState('Overview')
+  const [apiStatus, setApiStatus] = useState<
+  'checking' | 'connected' | 'disconnected'
+>('checking')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     return localStorage.getItem('cyrax-theme') === 'light' ? 'light' : 'dark'
   })
 
-  useEffect(() => {
-    localStorage.setItem('cyrax-theme', theme)
-  }, [theme])
+
+useEffect(() => {
+  localStorage.setItem('cyrax-theme', theme)
+}, [theme])
+
+useEffect(() => {
+  const checkApi = async () => {
+    try {
+      const response = await fetch('http://127.0.0.1:8000/health')
+
+      if (!response.ok) {
+        throw new Error('API health check failed')
+      }
+
+      const data = await response.json()
+      setApiStatus(data.status === 'healthy' ? 'connected' : 'disconnected')
+    } catch {
+      setApiStatus('disconnected')
+    }
+  }
+
+  checkApi()
+}, [])
 
  const navigationButton = (item: NavItem) => {
   const Icon = item.icon
@@ -124,11 +147,25 @@ function App() {
         </div>
 
         <div className="sidebar-bottom">
-          <div className="system-card">
-            <div className="system-card-top"><span className="live-dot" /> DEMO SYSTEM STATUS</div>
-            <strong>Sample status — not connected</strong>
-            <span>Live monitoring unavailable</span>
-          </div>
+
+<div className="system-card">
+  <div className="system-card-top">API CONNECTION</div>
+  <strong>
+    {apiStatus === 'checking'
+      ? 'Checking API...'
+      : apiStatus === 'connected'
+        ? 'Backend connected'
+        : 'Backend disconnected'}
+  </strong>
+  <span>
+    {apiStatus === 'connected'
+      ? 'FastAPI health check passed'
+      : apiStatus === 'checking'
+        ? 'Connecting to FastAPI'
+        : 'Cannot reach FastAPI'}
+  </span>
+</div>
+
           <button
   className="nav-item"
   type="button"
