@@ -232,3 +232,245 @@ button:disabled:hover {
   .period-select { font-size: 8px; }
   .severity { display: none; }
 }
+/* LIGHT THEME */
+.app-shell[data-theme='light'] {
+  color: #243247;
+  background: #f3f6fb;
+}
+
+.app-shell[data-theme='light'] .sidebar {
+  background: #ffffff;
+  border-color: #dce4ef;
+}
+
+.app-shell[data-theme='light'] .brand-name {
+  color: #17243a;
+}
+
+.app-shell[data-theme='light'] .workspace-switcher,
+.app-shell[data-theme='light'] .global-search,
+.app-shell[data-theme='light'] .notification-button,
+.app-shell[data-theme='light'] .button-secondary,
+.app-shell[data-theme='light'] .period-select {
+  color: #52647b;
+  background: #f4f7fb;
+  border-color: #dce4ef;
+}
+
+.app-shell[data-theme='light'] .workspace-copy strong,
+.app-shell[data-theme='light'] .profile-copy strong,
+.app-shell[data-theme='light'] .breadcrumb strong,
+.app-shell[data-theme='light'] h1,
+.app-shell[data-theme='light'] .section-heading h2,
+.app-shell[data-theme='light'] .panel-heading h2,
+.app-shell[data-theme='light'] .metric-value,
+.app-shell[data-theme='light'] .alert-main strong,
+.app-shell[data-theme='light'] .module-copy strong,
+.app-shell[data-theme='light'] .activity-name strong {
+  color: #17243a;
+}
+
+.app-shell[data-theme='light'] .main-area,
+.app-shell[data-theme='light'] .topbar {
+  background: #f3f6fb;
+}
+
+.app-shell[data-theme='light'] .topbar {
+  border-color: #dce4ef;
+}
+
+.app-shell[data-theme='light'] .icon-button {
+  color: #52647b;
+}
+
+.app-shell[data-theme='light'] .icon-button:hover {
+  background: #e8eef7;
+  border-color: #d1dce9;
+  color: #17243a;
+}
+
+.app-shell[data-theme='light'] .nav-item {
+  color: #52647b;
+}
+
+.app-shell[data-theme='light'] .nav-item:hover {
+  color: #17243a;
+  background: #edf2f8;
+}
+
+.app-shell[data-theme='light'] .nav-item.active {
+  color: #087eb5;
+  background: #e4f4fc;
+}
+
+.app-shell[data-theme='light'] .metric-card,
+.app-shell[data-theme='light'] .panel {
+  background: #ffffff;
+  border-color: #dce4ef;
+}
+
+.app-shell[data-theme='light'] .metric-label,
+.app-shell[data-theme='light'] .metric-foot,
+.app-shell[data-theme='light'] .section-heading p,
+.app-shell[data-theme='light'] .panel-heading p,
+.app-shell[data-theme='light'] .page-subtitle,
+.app-shell[data-theme='light'] .activity-table-head,
+.app-shell[data-theme='light'] .module-copy span {
+  color: #718096;
+}
+
+.app-shell[data-theme='light'] .alert-list,
+.app-shell[data-theme='light'] .module-list,
+.app-shell[data-theme='light'] .alert-row,
+.app-shell[data-theme='light'] .module-row,
+.app-shell[data-theme='light'] .activity-table-head,
+.app-shell[data-theme='light'] .activity-table-row {
+  border-color: #e5eaf1;
+}
+
+.app-shell[data-theme='light'] .global-search input {
+  color: #243247;
+}
+
+.app-shell[data-theme='light'] .global-search input::placeholder {
+  color: #8a98aa;
+}
+
+.app-shell[data-theme='light'] .profile {
+  border-color: #dce4ef;
+}
+
+.app-shell[data-theme='light'] .page-footer {
+  color: #718096;
+}
+
+.app-shell[data-theme='light'] .system-card {
+  background: #edf8f3;
+  border-color: #cce9dc;
+}
+
+.app-shell[data-theme='light'] .system-card strong {
+  color: #285b48;
+}
+
+.app-shell[data-theme='light'] .system-card > span {
+  color: #668c7d;
+}
+
+.app-shell[data-theme='light'] .activity-time,
+.app-shell[data-theme='light'] .alert-time {
+  color: #718096;
+}
+/* LIGHT MODE COLOR REFINEMENTS */
+
+.app-shell[data-theme='light'] .status-banner {
+  background: #eaf7f0;
+  border-color: #c8e8d6;
+}
+
+.app-shell[data-theme='light'] .status-message strong {
+  color: #245b43;
+}
+
+.app-shell[data-theme='light'] .status-message span {
+  color: #557d68;
+}
+
+.app-shell[data-theme='light'] .status-icon {
+  background: #d5f0e1;
+  color: #21845b;
+}
+
+.app-shell[data-theme='light'] .severity-critical {
+  color: #b83242;
+  background: #fde8eb;
+}
+
+.app-shell[data-theme='light'] .severity-high {
+  color: #a85b16;
+  background: #fff0dc;
+}
+
+.app-shell[data-theme='light'] .severity-medium {
+  color: #806514;
+  background: #fff7d9;
+}
+
+.app-shell[data-theme='light'] .metric-icon.blue,
+.app-shell[data-theme='light'] .module-net {
+  color: #1678b8;
+  background: #e1f1fc;
+}
+
+.app-shell[data-theme='light'] .metric-icon.red {
+  color: #c34b58;
+  background: #fdebed;
+}
+
+.app-shell[data-theme='light'] .metric-icon.cyan {
+  color: #16899a;
+  background: #e0f5f7;
+}
+
+.app-shell[data-theme='light'] .metric-icon.green,
+.app-shell[data-theme='light'] .module-ai {
+  color: #21845b;
+  background: #e2f5eb;
+}
+
+.app-shell[data-theme='light'] .module-forge {
+  color: #7656b5;
+  background: #eee8fc;
+}
+
+.app-shell[data-theme='light'] .module-attack {
+  color: #a85b16;
+  background: #fff0dc;
+}
+
+.app-shell[data-theme='light'] button:disabled {
+  opacity: 0.75;
+}
+
+.app-shell[data-theme='light'] .nav-item:disabled {
+  color: #8795a7;
+}
+/* LIGHT MODE — SIDEBAR CONTRAST */
+
+.app-shell[data-theme='light'] .nav-item {
+  color: #52647b;
+}
+
+.app-shell[data-theme='light'] .nav-item:disabled {
+  color: #64748b;
+  opacity: 1;
+}
+
+.app-shell[data-theme='light'] .nav-item:disabled svg {
+  color: #64748b;
+}
+
+.app-shell[data-theme='light'] .nav-heading {
+  color: #52647b;
+}
+
+.app-shell[data-theme='light'] .brand-caption {
+  color: #64748b;
+}
+
+.app-shell[data-theme='light'] .workspace-copy span,
+.app-shell[data-theme='light'] .profile-copy span {
+  color: #64748b;
+}
+/* LIGHT MODE — DISABLED CONTROL CONTRAST */
+
+.app-shell[data-theme='light'] .help-button:disabled,
+.app-shell[data-theme='light'] .icon-button:disabled {
+  color: #64748b;
+  opacity: 0.85;
+}
+
+.app-shell[data-theme='light'] .help-button:disabled svg,
+.app-shell[data-theme='light'] .icon-button:disabled svg {
+  color: #64748b;
+}
