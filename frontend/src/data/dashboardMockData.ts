@@ -57,8 +57,8 @@ export const dashboardMetrics = {
 }
 
 export const moduleStatuses = [
-  { name: 'NetWatch', description: 'Network monitoring', status: 'Operational' },
-  { name: 'ForgeLab', description: 'Static malware analysis', status: 'Operational' },
-  { name: 'AttackLab', description: 'Security testing lab', status: 'Operational' },
-  { name: 'ForgeAI', description: 'AI-powered analytics', status: 'Operational' },
+  { name: 'NetWatch', description: 'Network monitoring', status: 'Demo' },
+  { name: 'ForgeLab', description: 'Static malware analysis', status: 'Demo' },
+  { name: 'AttackLab', description: 'Security testing lab', status: 'Demo' },
+  { name: 'ForgeAI', description: 'AI-powered analytics', status: 'Demo' },
 ]

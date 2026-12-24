@@ -37,12 +37,11 @@ import './App.css'
 type NavItem = {
   label: string
   icon: typeof LayoutDashboard
-  badge?: string
 }
 
 const primaryNavigation: NavItem[] = [
   { label: 'Overview', icon: LayoutDashboard },
-  { label: 'Alerts Center', icon: Bell, badge: '12' },
+  { label: 'Alerts Center', icon: Bell },
   { label: 'Investigations', icon: FileSearch },
 ]
 
@@ -58,24 +57,32 @@ function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [query, setQuery] = useState('')
 
-  const navigationButton = (item: NavItem) => {
-    const Icon = item.icon
-    return (
-      <button
-        className={`nav-item ${activeItem === item.label ? 'active' : ''}`}
-        key={item.label}
-        onClick={() => {
-          setActiveItem(item.label)
-          setMobileNavOpen(false)
-        }}
-        type="button"
-      >
-        <Icon size={18} strokeWidth={1.8} />
-        <span>{item.label}</span>
-        {item.badge && <span className="nav-badge">{item.badge}</span>}
-      </button>
-    )
-  }
+ const navigationButton = (item: NavItem) => {
+  const Icon = item.icon
+  const isAvailable = item.label === 'Overview'
+
+  return (
+    <button
+      className={`nav-item ${activeItem === item.label ? 'active' : ''}`}
+      key={item.label}
+      onClick={() => {
+        if (!isAvailable) return
+        setActiveItem(item.label)
+        setMobileNavOpen(false)
+      }}
+      type="button"
+      disabled={!isAvailable}
+      title={
+        isAvailable
+          ? 'Overview'
+          : `${item.label} is not available in this demo`
+      }
+    >
+      <Icon size={18} strokeWidth={1.8} />
+      <span>{item.label}</span>
+    </button>
+  )
+}
 
   return (
     <div className="app-shell">
@@ -108,16 +115,40 @@ function App() {
 
         <div className="sidebar-bottom">
           <div className="system-card">
-            <div className="system-card-top"><span className="live-dot" /> SYSTEM STATUS</div>
-            <strong>All systems operational</strong>
-            <span>Last checked just now</span>
+            <div className="system-card-top"><span className="live-dot" /> DEMO SYSTEM STATUS</div>
+            <strong>Sample status — not connected</strong>
+            <span>Live monitoring unavailable</span>
           </div>
-          <button className="nav-item" type="button" onClick={() => setActiveItem('Settings')}><Settings2 size={18} /><span>Settings</span></button>
-          <button className="nav-item" type="button" onClick={() => setActiveItem('Help & support')}><CircleHelp size={18} /><span>Help & support</span></button>
+          <button
+  className="nav-item"
+  type="button"
+  disabled
+  title="Settings are not available in this demo"
+>
+  <Settings2 size={18} />
+  <span>Settings</span>
+</button>
+
+<button
+  className="nav-item"
+  type="button"
+  disabled
+  title="Help & support is not available in this demo"
+>
+  <CircleHelp size={18} />
+  <span>Help & support</span>
+</button>
           <div className="profile">
             <div className="profile-avatar">MR</div>
             <div className="profile-copy"><strong>My workspace</strong><span>Researcher</span></div>
-            <button className="icon-button" aria-label="Profile options"><ChevronDown size={16} /></button>
+           <button
+  className="icon-button"
+  aria-label="Profile options unavailable in demo"
+  title="Profile options are not available in this demo"
+  disabled
+>
+  <ChevronDown size={16} />
+</button>
           </div>
         </div>
       </aside>
@@ -131,12 +162,27 @@ function App() {
           <div className="topbar-actions">
             <label className="global-search">
               <Search size={16} />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search anything..." />
-              <kbd>âŒ˜ K</kbd>
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sample alerts..." />
+              <kbd>Ctrl K</kbd>
             </label>
-            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /><i /></button>
+           <button
+  className="icon-button notification-button"
+  aria-label="Notifications unavailable in demo"
+  title="Notifications are not available in this demo"
+  disabled
+>
+  <Bell size={18} />
+  <i />
+</button>
             <div className="topbar-divider" />
-            <button className="help-button"><CircleHelp size={17} /><span>Help center</span></button>
+            <button
+  className="help-button"
+  disabled
+  title="Help center is not available in this demo"
+>
+  <CircleHelp size={17} />
+  <span>Help center</span>
+</button>
           </div>
         </header>
 
@@ -148,45 +194,55 @@ function App() {
               <p className="page-subtitle">Your security operations, all in one place.</p>
             </div>
             <div className="welcome-actions">
-              <button className="button button-secondary"><SlidersHorizontal size={16} /> Customize</button>
-              <button className="button button-primary"><span className="button-plus">+</span> New investigation</button>
+              <button className="button button-secondary" disabled title="Customization is not available in this demo">
+  <SlidersHorizontal size={16} /> Customize
+</button>
+<button className="button button-primary" disabled title="Investigation creation is not available in this demo">
+  <span className="button-plus">+</span> New investigation
+</button>
             </div>
           </section>
 
           <section className="status-banner">
             <div className="status-icon"><ShieldCheck size={20} /></div>
-            <div className="status-message"><strong>Your environment is protected</strong><span>All connected modules are reporting normally. Last updated moments ago.</span></div>
-            <div className="status-live"><span className="live-dot" /> LIVE MONITORING</div>
+            <div className="status-message"><strong>Demo environment — sample data</strong><span>Illustrative dashboard data. DEMO MODE is not connected.</span></div>
+            <div className="status-live"><span className="live-dot" /> DEMO MODE</div>
           </section>
 
           <section className="section-block">
             <div className="section-heading">
-              <div><h2>Security at a glance</h2><p>Key metrics across your connected modules</p></div>
-              <button className="period-select">Last 24 hours <ChevronDown size={14} /></button>
+              <div><h2>Security at a glance <span className="demo-label">DEMO DATA</span></h2><p>Illustrative metrics — not live security data</p></div>
+              <button
+                className="period-select"
+                disabled
+                title="Time-period selection is not available in this demo"
+              >
+                Last 24 hours <ChevronDown size={14} />
+              </button>
             </div>
             <div className="metrics-grid">
               <article className="metric-card">
                 <div className="metric-top"><span className="metric-label">TOTAL ALERTS</span><span className="metric-icon blue"><Bell size={17} /></span></div>
                 <div className="metric-value">{dashboardMetrics.totalAlerts}</div>
-                <div className="metric-foot"><span className="trend trend-up"><ArrowUpRight size={14} /> {dashboardMetrics.alertsTrend}</span><span>vs. previous period</span></div>
+                <div className="metric-foot"><span className="trend trend-up"><ArrowUpRight size={14} /> {dashboardMetrics.alertsTrend}</span><span>Sample trend</span></div>
                 <div className="sparkline spark-blue"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
               </article>
               <article className="metric-card">
                 <div className="metric-top"><span className="metric-label">CRITICAL THREATS</span><span className="metric-icon red"><ShieldAlert size={17} /></span></div>
                 <div className="metric-value">{dashboardMetrics.criticalThreats}</div>
-                <div className="metric-foot"><span className="trend trend-down"><ArrowDownRight size={14} /> {dashboardMetrics.criticalTrend}</span><span>vs. previous period</span></div>
+                <div className="metric-foot"><span className="trend trend-down"><ArrowDownRight size={14} /> {dashboardMetrics.criticalTrend}</span><span>Sample trend</span></div>
                 <div className="sparkline spark-red"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
               </article>
               <article className="metric-card">
                 <div className="metric-top"><span className="metric-label">ACTIVE INVESTIGATIONS</span><span className="metric-icon cyan"><FileSearch size={17} /></span></div>
                 <div className="metric-value">{dashboardMetrics.activeInvestigations}</div>
-                <div className="metric-foot"><span className="trend trend-up"><ArrowUpRight size={14} /> {dashboardMetrics.newInvestigations}</span><span>since yesterday</span></div>
+                <div className="metric-foot"><span className="trend trend-up"><ArrowUpRight size={14} /> {dashboardMetrics.newInvestigations}</span><span>Sample comparison</span></div>
                 <div className="sparkline spark-cyan"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
               </article>
               <article className="metric-card">
                 <div className="metric-top"><span className="metric-label">MODULE HEALTH</span><span className="metric-icon green"><Gauge size={17} /></span></div>
                 <div className="metric-value">{dashboardMetrics.moduleHealth}<span className="metric-unit">%</span></div>
-                <div className="metric-foot"><span className="trend trend-good"><Activity size={14} /> Stable</span><span>across 4 modules</span></div>
+                <div className="metric-foot"><span className="trend trend-good"><Activity size={14} /> Stable</span><span>across 4 demo modules</span></div>
                 <div className="health-track"><span /></div>
               </article>
             </div>
@@ -195,29 +251,55 @@ function App() {
           <section className="content-grid">
             <article className="panel alerts-panel">
               <div className="panel-heading">
-                <div><div className="panel-title-row"><h2>Recent alerts</h2><span className="count-pill">12 new</span></div><p>Latest security events requiring attention</p></div>
-                <button className="text-link" onClick={() => setActiveItem('Alerts Center')}>View all <ChevronRight size={15} /></button>
+                <div><div className="panel-title-row"><h2>Recent alerts</h2><span className="count-pill">DEMO</span></div><p>Example security events for demonstration</p></div>
+                <button
+  className="text-link"
+  disabled
+  title="Alerts Center is not available in this demo"
+>
+  View all <ChevronRight size={15} />
+</button>
               </div>
               <div className="alert-list">
                 {alerts.filter((alert) => `${alert.title} ${alert.source} ${alert.severity}`.toLowerCase().includes(query.toLowerCase())).map((alert) => (
                   <div className="alert-row" key={alert.id}>
                     <div className={`alert-symbol ${alert.source === 'NetWatch' ? 'alert-symbol-network' : 'alert-symbol-file'}`}>{alert.source === 'NetWatch' ? <Network size={17} /> : <Shield size={17} />}</div>
-                    <div className="alert-main"><strong>{alert.title}</strong><span>{alert.id} <b>Â·</b> {alert.source}</span></div>
+                    <div className="alert-main"><strong>{alert.title}</strong><span>{alert.id} <b>·</b> {alert.source}</span></div>
                     <span className={`severity severity-${alert.severity.toLowerCase()}`}>{alert.severity}</span>
                     <span className="alert-time"><Clock3 size={13} />{alert.time}</span>
-                    <button className="row-more" aria-label={`Open ${alert.id}`}><ChevronRight size={17} /></button>
-                  </div>
+                  <button
+  className="row-more"
+  aria-label={`Details for ${alert.id} are unavailable in demo`}
+  title="Alert details are not available in this demo"
+  disabled
+>
+  <ChevronRight size={17} />
+</button>
+</div>
                 ))}
                 {alerts.filter((alert) => `${alert.title} ${alert.source} ${alert.severity}`.toLowerCase().includes(query.toLowerCase())).length === 0 && <div className="empty-state">No alerts match your search.</div>}
               </div>
-              <button className="panel-footer-link" onClick={() => setActiveItem('Alerts Center')}>Explore alerts center <ChevronRight size={15} /></button>
-            </article>
+            <button
+  className="panel-footer-link"
+  disabled
+  title="Alerts Center is not available in this demo"
+>
+  Explore alerts center <ChevronRight size={15} />
+</button>
+</article>
 
             <article className="panel modules-panel">
               <div className="panel-heading">
-                <div><h2>Module status</h2><p>Health of your security modules</p></div>
-                <button className="icon-button subtle-icon" aria-label="Module options"><Filter size={17} /></button>
-              </div>
+                <div><h2>Module status</h2><p>Illustrative module statuses — not live health checks</p></div>
+                <button
+  className="icon-button subtle-icon"
+  aria-label="Module options unavailable in demo"
+  title="Module options are not available in this demo"
+  disabled
+>
+  <Filter size={17} />
+</button>
+</div>
               <div className="module-list">
   {moduleStatuses.map((module) => (
                 <div className="module-row" key={module.name}>
@@ -239,14 +321,26 @@ function App() {
 </div>
   ))}
               </div>
-              <button className="panel-footer-link">View module details <ChevronRight size={15} /></button>
+              <button
+                className="panel-footer-link"
+                disabled
+                title="Module details are not available in this demo"
+              >
+                View module details <ChevronRight size={15} />
+              </button>
             </article>
           </section>
 
           <section className="panel activity-panel">
             <div className="panel-heading">
               <div><h2>Recent activity</h2><p>A timeline of actions across your workspace</p></div>
-              <button className="text-link">Activity history <ChevronRight size={15} /></button>
+              <button
+                className="text-link"
+                disabled
+                title="Activity history is not available in this demo"
+              >
+                Activity history <ChevronRight size={15} />
+              </button>
             </div>
             <div className="activity-table">
               <div className="activity-table-head"><span>ACTIVITY</span><span>WORKSPACE</span><span>TIME</span><span>STATUS</span></div>
@@ -261,7 +355,7 @@ function App() {
             </div>
           </section>
 
-          <footer className="page-footer"><span>CYRAX <b>Â·</b> Understand. Analyze. Detect.</span><span><span className="footer-dot" /> All systems operational</span><span>Version 0.1.0</span></footer>
+          <footer className="page-footer"><span>CYRAX <b>·</b> Understand. Analyze. Detect.</span><span><span className="footer-dot" /> Sample status — not connected</span><span>Version 0.1.0</span></footer>
         </div>
       </main>
     </div>
