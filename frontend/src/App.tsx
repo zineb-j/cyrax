@@ -163,7 +163,6 @@ function App() {
             <label className="global-search">
               <Search size={16} />
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sample alerts..." />
-              <kbd>Ctrl K</kbd>
             </label>
            <button
   className="icon-button notification-button"
@@ -333,7 +332,7 @@ function App() {
 
           <section className="panel activity-panel">
             <div className="panel-heading">
-              <div><h2>Recent activity</h2><p>A timeline of actions across your workspace</p></div>
+              <div><h2>Recent activity</h2><p>Illustrative activity — sample events, not real operations.</p></div>
               <button
                 className="text-link"
                 disabled
