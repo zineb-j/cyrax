@@ -7,7 +7,6 @@
   ChevronRight,
   CircleHelp,
   Clock3,
-  Command,
   Cpu,
   FileSearch,
   Filter,
@@ -89,7 +88,9 @@ function App() {
       {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
         <div className="brand">
-          <div className="brand-mark"><Command size={22} strokeWidth={2.2} /></div>
+          <div className="brand-mark">
+            <img src="/cyrax-transparent-logo.png" alt="CYRAX logo" />
+          </div>
           <div className="brand-copy">
             <span className="brand-name">CYRAX</span>
             <span className="brand-caption">SECURITY PLATFORM</span>
