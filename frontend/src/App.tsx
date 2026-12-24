@@ -13,6 +13,7 @@
   Gauge,
   LayoutDashboard,
   Menu,
+  Moon,
   Network,
   Search,
   Settings2,
@@ -21,10 +22,11 @@
   ShieldAlert,
   SlidersHorizontal,
   Sparkles,
+  Sun,
   TerminalSquare,
   X,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   alerts,
   activities,
@@ -55,6 +57,13 @@ function App() {
   const [activeItem, setActiveItem] = useState('Overview')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return localStorage.getItem('cyrax-theme') === 'light' ? 'light' : 'dark'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('cyrax-theme', theme)
+  }, [theme])
 
  const navigationButton = (item: NavItem) => {
   const Icon = item.icon
@@ -84,7 +93,7 @@ function App() {
 }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
         <div className="brand">
@@ -165,6 +174,15 @@ function App() {
               <Search size={16} />
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sample alerts..." />
             </label>
+            <button
+              className="icon-button theme-toggle"
+              type="button"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
            <button
   className="icon-button notification-button"
   aria-label="Notifications unavailable in demo"
