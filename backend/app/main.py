@@ -1,9 +1,13 @@
 from fastapi import FastAPI
 
+from app.api.v1.router import router as api_v1_router
+from app.core.config import settings
+
+
 app = FastAPI(
-    title="CYRAX API",
+    title=settings.APP_NAME,
     description="Cybersecurity Research & Analytics eXperience",
-    version="0.1.0",
+    version=settings.APP_VERSION,
 )
 
 
@@ -21,6 +25,7 @@ async def health_check():
     return {"status": "healthy"}
 
 
-@app.get("/api/v1/version", tags=["General"])
-async def get_version():
-    return {"version": "0.1.0"}
+app.include_router(
+    api_v1_router,
+    prefix=settings.API_V1_PREFIX,
+)
