@@ -72,7 +72,7 @@ useEffect(() => {
 useEffect(() => {
   const checkApi = async () => {
     try {
-      const response = await fetch('http://127.0.0.1:8000/health')
+      const response = await fetch('http://127.0.0.1:8001/health')
 
       if (!response.ok) {
         throw new Error('API health check failed')
