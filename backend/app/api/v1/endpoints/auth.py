@@ -4,6 +4,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from jwt.exceptions import InvalidTokenError
 
 from app.core.config import settings
 from app.core.database import get_db
@@ -158,7 +159,7 @@ def get_current_user(
 
     try:
         user_id = decode_access_token(token)
-    except Exception:
+    except (InvalidTokenError, ValueError, KeyError, TypeError):
         raise credentials_exception
 
     user = db.get(User, user_id)
